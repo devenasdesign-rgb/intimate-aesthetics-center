@@ -15,7 +15,6 @@
 </head>
 <body data-page="direction" class="fitness-page">
   <div data-header style="height:99px"></div>
-
   <main>
     <section class="p-hero fitness-hero">
       <div class="container fitness-hero__grid">
@@ -23,8 +22,8 @@
           <nav class="breadcrumbs" aria-label="Хлебные крошки" data-reveal><a href="directions.html">Направления</a><span>/</span><span>Фитнес мышц тазового дна</span></nav>
           <h1 class="display p-hero__title" data-reveal>Фитнес мышц тазового дна</h1>
           <p class="p-hero__sub" data-reveal style="--d:.15s">Тонус и бережное укрепление</p>
-          <p class="b-hero__text" data-reveal style="--d:.22s">Программа домашних тренировок: мышцы тазового дна, дыхание и глубокие мышцы корпуса — без перегрузок.</p>
-          <a class="btn" href="#programs" data-reveal style="--d:.34s">Выбрать программу <span class="arr">→</span></a>
+          <p class="b-hero__text" data-reveal style="--d:.22s">Попробуйте три домашние тренировки бесплатно. Ещё 14 занятий в четырёх программах доступны после оплаты.</p>
+          <a class="btn" href="#programs" data-reveal style="--d:.34s">Попробовать бесплатно <span class="arr">→</span></a>
         </div>
         <div class="fitness-hero__portrait">
           <div class="p-hero__photo">
@@ -35,11 +34,55 @@
         </div>
       </div>
     </section>
-
-    <section class="section fitness-programs" id="programs" aria-labelledby="programs-title">
+    <section class="section fitness-programs" id="programs" aria-labelledby="free-title">
       <div class="container">
         <div class="section-head">
-          <h2 class="h-section" id="programs-title">Программы тренировок</h2>
+          <h2 class="h-section h-section--tight" id="free-title">Бесплатные тренировки</h2>
+          <p class="lead">Выберите любое из трёх видео и занимайтесь без регистрации.</p>
+        </div>
+        <div class="fitness-panel fitness-samples">
+          <div class="free-grid">
+            <a class="mat-card" data-fitness-video href="assets/samples/fitness-17.mp4">
+              <div class="mat-card__thumb">
+                <img src="assets/img/fitness/fitness-17.jpg" width="540" height="540" loading="lazy" alt="">
+                <span class="mat-card__type">Бесплатно</span>
+              </div>
+              <div class="mat-card__body">
+                <span class="mat-card__play" aria-hidden="true"></span>
+                <h3 data-lesson-title>«Качельки» сидя на пятках</h3>
+                <p>0:48</p>
+              </div>
+            </a>
+            <a class="mat-card" data-fitness-video href="assets/samples/fitness-04.mp4">
+              <div class="mat-card__thumb">
+                <img src="assets/img/fitness/fitness-04.jpg" width="540" height="540" loading="lazy" alt="">
+                <span class="mat-card__type">Бесплатно</span>
+              </div>
+              <div class="mat-card__body">
+                <span class="mat-card__play" aria-hidden="true"></span>
+                <h3 data-lesson-title>«Волна» у стены</h3>
+                <p>1:00</p>
+              </div>
+            </a>
+            <a class="mat-card" data-fitness-video href="assets/samples/fitness-14.mp4">
+              <div class="mat-card__thumb">
+                <img src="assets/img/fitness/fitness-14.jpg" width="540" height="540" loading="lazy" alt="">
+                <span class="mat-card__type">Бесплатно</span>
+              </div>
+              <div class="mat-card__body">
+                <span class="mat-card__play" aria-hidden="true"></span>
+                <h3 data-lesson-title>Расслабление мышц таза лёжа</h3>
+                <p>0:55</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="fitness-access" id="library">
+          <div>
+            <h2 class="h-section" id="programs-title">Платные программы</h2>
+            <p class="lead">Ещё 14 тренировок в четырёх программах. Купите доступ на сайте, и все занятия появятся в личном кабинете.</p>
+          </div>
+          <a class="btn" data-purchase href="account.html#buy">Купить доступ <span class="arr">→</span></a>
         </div>
         <div class="fitness-tabs" hidden>
           <button type="button" class="fitness-tab" id="tab-basic" aria-controls="panel-basic">Базовое здоровье</button>
@@ -50,127 +93,166 @@
         <section class="fitness-panel" id="panel-basic" aria-labelledby="title-basic">
           <h3 class="h-card fitness-panel__title" id="title-basic">Базовое здоровье</h3>
           <div class="free-grid">
-            <a class="mat-card" data-fitness-video="assets/video/fitness-01.mp4" aria-disabled="true">
+            <article class="mat-card fitness-paid" data-id="13">
               <div class="mat-card__thumb">
-                <span class="mat-card__type">Видео пока недоступно</span>
-                <span class="mat-card__play" aria-hidden="true"></span>
+                <img src="assets/img/fitness/fitness-13.jpg" width="540" height="540" loading="lazy" alt="">
+                <span class="mat-card__type"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>После оплаты</span>
               </div>
               <div class="mat-card__body">
-                <h4 data-lesson-title>Тренировка 01</h4>
-                <p>0:59</p>
+                <h4 data-lesson-title>«Качельки» лёжа на спине</h4>
+                <p>1:25</p>
               </div>
-            </a>
-            <a class="mat-card" data-fitness-video="assets/video/fitness-02.mp4" aria-disabled="true">
+            </article>
+            <article class="mat-card fitness-paid" data-id="03">
               <div class="mat-card__thumb">
-                <span class="mat-card__type">Видео пока недоступно</span>
-                <span class="mat-card__play" aria-hidden="true"></span>
+                <img src="assets/img/fitness/fitness-03.jpg" width="540" height="540" loading="lazy" alt="">
+                <span class="mat-card__type"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>После оплаты</span>
               </div>
               <div class="mat-card__body">
-                <h4 data-lesson-title>Тренировка 02</h4>
-                <p>0:57</p>
+                <h4 data-lesson-title>Круговые движения тазом</h4>
+                <p>1:24</p>
               </div>
-            </a>
+            </article>
+            <article class="mat-card fitness-paid" data-id="10">
+              <div class="mat-card__thumb">
+                <img src="assets/img/fitness/fitness-10.jpg" width="540" height="540" loading="lazy" alt="">
+                <span class="mat-card__type"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>После оплаты</span>
+              </div>
+              <div class="mat-card__body">
+                <h4 data-lesson-title>Движение тазом по квадрату</h4>
+                <p>1:36</p>
+              </div>
+            </article>
           </div>
         </section>
         <section class="fitness-panel" id="panel-tantra" aria-labelledby="title-tantra">
           <h3 class="h-card fitness-panel__title" id="title-tantra">Тантра фитнесс</h3>
           <div class="free-grid">
-            <a class="mat-card" data-fitness-video="assets/video/fitness-03.mp4" aria-disabled="true">
+            <article class="mat-card fitness-paid" data-id="09">
               <div class="mat-card__thumb">
-                <span class="mat-card__type">Видео пока недоступно</span>
-                <span class="mat-card__play" aria-hidden="true"></span>
+                <img src="assets/img/fitness/fitness-09.jpg" width="540" height="540" loading="lazy" alt="">
+                <span class="mat-card__type"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>После оплаты</span>
               </div>
               <div class="mat-card__body">
-                <h4 data-lesson-title>Тренировка 03</h4>
-                <p>1:24</p>
+                <h4 data-lesson-title>«Волна» в дверном проёме</h4>
+                <p>0:47</p>
               </div>
-            </a>
-            <a class="mat-card" data-fitness-video="assets/video/fitness-04.mp4" aria-disabled="true">
+            </article>
+            <article class="mat-card fitness-paid" data-id="12">
               <div class="mat-card__thumb">
-                <span class="mat-card__type">Видео пока недоступно</span>
-                <span class="mat-card__play" aria-hidden="true"></span>
+                <img src="assets/img/fitness/fitness-12.jpg" width="540" height="540" loading="lazy" alt="">
+                <span class="mat-card__type"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>После оплаты</span>
               </div>
               <div class="mat-card__body">
-                <h4 data-lesson-title>Тренировка 04</h4>
+                <h4 data-lesson-title>«Волна» с опорой на руки</h4>
                 <p>1:00</p>
               </div>
-            </a>
-            <a class="mat-card" data-fitness-video="assets/video/fitness-05.mp4" aria-disabled="true">
+            </article>
+            <article class="mat-card fitness-paid" data-id="01">
               <div class="mat-card__thumb">
-                <span class="mat-card__type">Видео пока недоступно</span>
-                <span class="mat-card__play" aria-hidden="true"></span>
+                <img src="assets/img/fitness/fitness-01.jpg" width="540" height="540" loading="lazy" alt="">
+                <span class="mat-card__type"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>После оплаты</span>
               </div>
               <div class="mat-card__body">
-                <h4 data-lesson-title>Тренировка 05</h4>
-                <p>0:42</p>
+                <h4 data-lesson-title>«Качельки» с опорой назад и вперёд</h4>
+                <p>0:59</p>
               </div>
-            </a>
+            </article>
+            <article class="mat-card fitness-paid" data-id="15">
+              <div class="mat-card__thumb">
+                <img src="assets/img/fitness/fitness-15.jpg" width="540" height="540" loading="lazy" alt="">
+                <span class="mat-card__type"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>После оплаты</span>
+              </div>
+              <div class="mat-card__body">
+                <h4 data-lesson-title>«Часики гейши»</h4>
+                <p>1:18</p>
+              </div>
+            </article>
           </div>
         </section>
         <section class="fitness-panel" id="panel-advanced" aria-labelledby="title-advanced">
           <h3 class="h-card fitness-panel__title" id="title-advanced">Продвинутый</h3>
           <div class="free-grid">
-            <a class="mat-card" data-fitness-video="assets/video/fitness-06.mp4" aria-disabled="true">
+            <article class="mat-card fitness-paid" data-id="07">
               <div class="mat-card__thumb">
-                <span class="mat-card__type">Видео пока недоступно</span>
-                <span class="mat-card__play" aria-hidden="true"></span>
+                <img src="assets/img/fitness/fitness-07.jpg" width="540" height="540" loading="lazy" alt="">
+                <span class="mat-card__type"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>После оплаты</span>
               </div>
               <div class="mat-card__body">
-                <h4 data-lesson-title>Тренировка 06</h4>
-                <p>1:26</p>
-              </div>
-            </a>
-            <a class="mat-card" data-fitness-video="assets/video/fitness-07.mp4" aria-disabled="true">
-              <div class="mat-card__thumb">
-                <span class="mat-card__type">Видео пока недоступно</span>
-                <span class="mat-card__play" aria-hidden="true"></span>
-              </div>
-              <div class="mat-card__body">
-                <h4 data-lesson-title>Тренировка 07</h4>
+                <h4 data-lesson-title>«Кошка» с движением груди и таза</h4>
                 <p>1:05</p>
               </div>
-            </a>
-            <a class="mat-card" data-fitness-video="assets/video/fitness-08.mp4" aria-disabled="true">
+            </article>
+            <article class="mat-card fitness-paid" data-id="11">
               <div class="mat-card__thumb">
-                <span class="mat-card__type">Видео пока недоступно</span>
-                <span class="mat-card__play" aria-hidden="true"></span>
+                <img src="assets/img/fitness/fitness-11.jpg" width="540" height="540" loading="lazy" alt="">
+                <span class="mat-card__type"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>После оплаты</span>
               </div>
               <div class="mat-card__body">
-                <h4 data-lesson-title>Тренировка 08</h4>
-                <p>1:03</p>
+                <h4 data-lesson-title>Круговые движения тазом и грудной клеткой</h4>
+                <p>1:38</p>
               </div>
-            </a>
+            </article>
+            <article class="mat-card fitness-paid" data-id="02">
+              <div class="mat-card__thumb">
+                <img src="assets/img/fitness/fitness-02.jpg" width="540" height="540" loading="lazy" alt="">
+                <span class="mat-card__type"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>После оплаты</span>
+              </div>
+              <div class="mat-card__body">
+                <h4 data-lesson-title>Движения тазом со сведением и разведением коленей</h4>
+                <p>0:57</p>
+              </div>
+            </article>
+            <article class="mat-card fitness-paid" data-id="06">
+              <div class="mat-card__thumb">
+                <img src="assets/img/fitness/fitness-06.jpg" width="540" height="540" loading="lazy" alt="">
+                <span class="mat-card__type"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>После оплаты</span>
+              </div>
+              <div class="mat-card__body">
+                <h4 data-lesson-title>«Качельки» с сокращением мышц тазового дна</h4>
+                <p>1:26</p>
+              </div>
+            </article>
+            <article class="mat-card fitness-paid" data-id="05">
+              <div class="mat-card__thumb">
+                <img src="assets/img/fitness/fitness-05.jpg" width="540" height="540" loading="lazy" alt="">
+                <span class="mat-card__type"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>После оплаты</span>
+              </div>
+              <div class="mat-card__body">
+                <h4 data-lesson-title>«Восьмёрка» с сокращением мышц тазового дна</h4>
+                <p>0:42</p>
+              </div>
+            </article>
           </div>
         </section>
         <section class="fitness-panel" id="panel-cortisol" aria-labelledby="title-cortisol">
           <h3 class="h-card fitness-panel__title" id="title-cortisol">Стоп кортизол</h3>
           <div class="free-grid">
-            <a class="mat-card" data-fitness-video="assets/video/fitness-09.mp4" aria-disabled="true">
+            <article class="mat-card fitness-paid" data-id="08">
               <div class="mat-card__thumb">
-                <span class="mat-card__type">Видео пока недоступно</span>
-                <span class="mat-card__play" aria-hidden="true"></span>
+                <img src="assets/img/fitness/fitness-08.jpg" width="540" height="540" loading="lazy" alt="">
+                <span class="mat-card__type"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>После оплаты</span>
               </div>
               <div class="mat-card__body">
-                <h4 data-lesson-title>Тренировка 09</h4>
-                <p>0:47</p>
+                <h4 data-lesson-title>Расслабление мышц таза в приседе</h4>
+                <p>1:03</p>
               </div>
-            </a>
-            <a class="mat-card" data-fitness-video="assets/video/fitness-10.mp4" aria-disabled="true">
+            </article>
+            <article class="mat-card fitness-paid" data-id="16">
               <div class="mat-card__thumb">
-                <span class="mat-card__type">Видео пока недоступно</span>
-                <span class="mat-card__play" aria-hidden="true"></span>
+                <img src="assets/img/fitness/fitness-16.jpg" width="540" height="540" loading="lazy" alt="">
+                <span class="mat-card__type"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>После оплаты</span>
               </div>
               <div class="mat-card__body">
-                <h4 data-lesson-title>Тренировка 10</h4>
-                <p>1:36</p>
+                <h4 data-lesson-title>«Кошка» с расслаблением мышц таза</h4>
+                <p>1:18</p>
               </div>
-            </a>
+            </article>
           </div>
         </section>
       </div>
     </section>
   </main>
-
   <dialog class="fitness-player" aria-labelledby="fitness-player-title">
     <div class="fitness-player__header">
       <h2 id="fitness-player-title">Тренировка</h2>
@@ -179,9 +261,9 @@
     <video controls playsinline preload="none"></video>
     <p class="fitness-player__error" role="status" hidden>Видео не загрузилось. <a href="">Открыть файл</a></p>
   </dialog>
-
   <div data-footer></div>
   <script src="js/main.js"></script>
+  <script src="js/member.js"></script>
   <script src="js/fitness.js"></script>
 </body>
 </html>

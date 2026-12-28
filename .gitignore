@@ -8,3 +8,6 @@
 !/README.md
 !/.github/
 .DS_Store
+
+# Local training videos
+/site/assets/video/*.mp4

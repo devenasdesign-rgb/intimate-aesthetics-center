@@ -148,19 +148,6 @@
     '<div class="footer-bottom"><span>© 2026 Центр интимной эстетики</span><span>Материалы не заменяют консультацию врача</span></div>' +
     "</div></footer>";
 
-  const modalHTML =
-    '<div class="modal" id="login" role="dialog" aria-modal="true" aria-labelledby="login-title" aria-hidden="true">' +
-    '<div class="modal__backdrop" data-close></div>' +
-    '<div class="modal__card">' +
-    '<img class="modal__flower" src="' + IMG + 'lotus-cut-1.png" alt="">' +
-    '<button class="modal__close" type="button" data-close aria-label="Закрыть">×</button>' +
-    '<h3 id="login-title">Вход<br>в кабинет</h3>' +
-    "<p>Купленные направления, срок доступа и открытая библиотека материалов</p>" +
-    '<form data-login-form><label class="field"><span>Телефон</span><input type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel"></label>' +
-    '<button class="btn" type="submit">Получить код <span class="arr">→</span></button></form>' +
-    '<p class="modal__note">Нажимая кнопку, вы соглашаетесь с политикой обработки данных</p>' +
-    "</div></div>";
-
   const headerSlot = document.querySelector("[data-header]");
   if (headerSlot) headerSlot.outerHTML = headerHTML;
   const footerSlot = document.querySelector("[data-footer]");
@@ -255,7 +242,7 @@
     '<button class="btn btn--ghost" type="button" data-ticket-continue>Продолжить без оплаты <span class="arr">→</span></button>' +
     "</div></div></div>";
 
-  document.body.insertAdjacentHTML("beforeend", modalHTML + bookingHTML + orderHTML + ticketHTML);
+  document.body.insertAdjacentHTML("beforeend", bookingHTML + orderHTML + ticketHTML);
 
   /* ---------- карточки направлений ---------- */
   document.querySelectorAll("[data-dir-grid]").forEach((grid) => {
@@ -355,7 +342,7 @@
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- модальные окна: вход и запись ---------- */
-  const modal = document.getElementById("login");
+
   const booking = document.getElementById("booking");
   let openedModal = null;
   let lastFocus = null;
@@ -420,14 +407,9 @@
     const b = e.target.closest("[data-booking]");
     if (b) { e.preventDefault(); openBooking(b.dataset.booking); return; }
     const t = e.target.closest("[data-login]");
-    if (t) { e.preventDefault(); openModal(modal); }
+    if (t) { e.preventDefault(); location.href = "account.html"; }
     if (e.target.closest("[data-close]")) closeModal();
   });
-  modal.querySelector("[data-login-form]").addEventListener("submit", (e) => {
-    e.preventDefault();
-    e.target.querySelector(".btn").innerHTML = "Код отправлен ✓";
-  });
-
   /* маска телефона: +7 (999) 999-99-99 */
   document.querySelectorAll('input[type="tel"]').forEach((input) => {
     input.addEventListener("input", () => {

@@ -39,21 +39,6 @@
 })();
 
 (() => {
-  // Training files are available only in the local preview until publication.
-  if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
-    document.querySelectorAll("[data-fitness-video]").forEach(async (lesson) => {
-      try {
-        const response = await fetch(lesson.dataset.fitnessVideo, { method: "HEAD" });
-        if (!response.ok || !response.headers.get("content-type")?.startsWith("video/")) return;
-        lesson.href = lesson.dataset.fitnessVideo;
-        lesson.removeAttribute("aria-disabled");
-        lesson.querySelector(".mat-card__type").textContent = "Видео";
-      } catch {
-        // Keep the unavailable state when the local file cannot be reached.
-      }
-    });
-  }
-
   const player = document.querySelector(".fitness-player");
   if (typeof player?.showModal !== "function") return;
 
@@ -71,6 +56,7 @@
     error.hidden = true;
     fallback.href = lesson.href;
     player.showModal();
+    video.dataset.lesson = lesson.dataset.id || "";
     video.src = lesson.href;
     video.play().catch(() => {
       // Playback controls remain available if autoplay is blocked.
