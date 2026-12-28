@@ -239,3 +239,69 @@
   font-size: 14px;
 }
 .lesson-check[aria-pressed="true"] { background: var(--g-mint); }
+
+/* The badge stays over the photo on wide cards. */
+.fitness-panel .mat-card { position: relative; }
+.lesson-summary { display: none; }
+@media (max-width: 760px) {
+  .fitness-programs .free-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .fitness-programs .section-head { margin-bottom: 22px; }
+  .fitness-programs .h-section { font-size: clamp(26px, 8vw, 36px); }
+  .fitness-tabs { margin-bottom: 18px; }
+  .fitness-tab { font-size: 14px; padding: 9px 10px; }
+  .fitness-panel .mat-card {
+    display: grid;
+    grid-template-columns: clamp(84px, 28vw, 142px) minmax(0, 1fr);
+    align-items: center;
+    gap: 10px clamp(10px, 3vw, 18px);
+    padding: clamp(9px, 2.6vw, 14px);
+  }
+  .fitness-panel .mat-card:hover { transform: none; }
+  .fitness-panel .mat-card__thumb { width: 100%; border-radius: 11px; }
+  .fitness-panel .mat-card__body {
+    padding: 3px 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+  .fitness-panel .mat-card__body :is(h3, h4) {
+    grid-column: 1 / -1;
+    font-size: clamp(15px, 4.1vw, 19px);
+    line-height: 1.18;
+    overflow-wrap: anywhere;
+  }
+  .fitness-panel .mat-card__body .lesson-summary {
+    display: block;
+    grid-column: 1 / -1;
+    font-size: clamp(12px, 3.35vw, 15px);
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--text-2);
+  }
+  .fitness-panel .mat-card__type,
+  .fitness-panel .mat-card__body p:last-child {
+    position: static;
+    grid-area: 1 / 1;
+    background: none;
+    padding: 0;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--muted);
+    gap: 4px;
+  }
+  .fitness-panel .mat-card__body p:last-child {
+    grid-column: 2;
+    font-variant-numeric: tabular-nums;
+  }
+  .fitness-panel .mat-card__play { display: none; }
+  .fitness-panel a .mat-card__type { color: var(--ink-blue); }
+  .fitness-panel a .mat-card__type::before {
+    content: "";
+    border-block: 5px solid transparent;
+    border-left: 8px solid var(--blue);
+    margin-right: 2px;
+  }
+  .fitness-panel .lesson-check { grid-column: 1 / -1; margin: 0; }
+}
