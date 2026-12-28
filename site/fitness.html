@@ -22,7 +22,8 @@
           <nav class="breadcrumbs" aria-label="Хлебные крошки" data-reveal><a href="directions.html">Направления</a><span>/</span><span>Фитнес мышц тазового дна</span></nav>
           <h1 class="display p-hero__title" data-reveal>Фитнес мышц тазового дна</h1>
           <p class="p-hero__sub" data-reveal style="--d:.15s">Тонус и бережное укрепление</p>
-          <p class="b-hero__text" data-reveal style="--d:.22s">Попробуйте три домашние тренировки бесплатно. Ещё 14 занятий в четырёх программах доступны после оплаты.</p>
+          <p class="b-hero__text" data-reveal style="--d:.22s">Короткие занятия для дома. Начните с любого из трёх видео без регистрации.</p>
+          <div class="b-hero__facts" data-reveal style="--d:.27s"><span>17 тренировок</span><span>4 программы</span><span>3 бесплатно</span></div>
           <a class="btn" href="#programs" data-reveal style="--d:.34s">Попробовать бесплатно <span class="arr">→</span></a>
         </div>
         <div class="fitness-hero__portrait">
@@ -38,7 +39,7 @@
       <div class="container">
         <div class="section-head">
           <h2 class="h-section h-section--tight" id="free-title">Бесплатные тренировки</h2>
-          <p class="lead">Выберите любое из трёх видео и занимайтесь без регистрации.</p>
+          <p class="lead">Сидя, стоя или лёжа — выберите удобное положение для первого занятия.</p>
         </div>
         <div class="fitness-panel fitness-samples">
           <div class="free-grid">
@@ -83,15 +84,27 @@
         <div class="fitness-access" id="library">
           <div>
             <h2 class="h-section" id="programs-title">Платные программы</h2>
-            <p class="lead">Ещё 14 тренировок в четырёх программах. Купите доступ на сайте, и все занятия появятся в личном кабинете.</p>
+            <p class="lead">Выберите программу, чтобы посмотреть упражнения и их длительность.</p>
           </div>
-          <a class="btn" data-purchase href="account.html#buy">Купить доступ <span class="arr">→</span></a>
+          <a class="fitness-jump" href="#access">Условия доступа ↓</a>
         </div>
         <div class="fitness-tabs" hidden>
-          <button type="button" class="fitness-tab" id="tab-basic" aria-controls="panel-basic">Базовое здоровье</button>
-          <button type="button" class="fitness-tab" id="tab-tantra" aria-controls="panel-tantra">Тантра фитнесс</button>
-          <button type="button" class="fitness-tab" id="tab-advanced" aria-controls="panel-advanced">Продвинутый</button>
-          <button type="button" class="fitness-tab" id="tab-cortisol" aria-controls="panel-cortisol">Стоп кортизол</button>
+          <button type="button" class="fitness-tab" id="tab-basic" aria-controls="panel-basic">
+            <img src="assets/img/line-fitness.png" alt="" loading="lazy">
+            <strong>Базовое здоровье</strong><span>3 тренировки</span>
+          </button>
+          <button type="button" class="fitness-tab" id="tab-tantra" aria-controls="panel-tantra">
+            <img src="assets/img/line-libido.png" alt="" loading="lazy">
+            <strong>Тантра фитнесс</strong><span>4 тренировки</span>
+          </button>
+          <button type="button" class="fitness-tab" id="tab-advanced" aria-controls="panel-advanced">
+            <img src="assets/img/line-audio.png" alt="" loading="lazy">
+            <strong>Продвинутый</strong><span>5 тренировок</span>
+          </button>
+          <button type="button" class="fitness-tab" id="tab-cortisol" aria-controls="panel-cortisol">
+            <img src="assets/img/line-bowls.png" alt="" loading="lazy">
+            <strong>Стоп кортизол</strong><span>2 тренировки</span>
+          </button>
         </div>
         <section class="fitness-panel" id="panel-basic" aria-labelledby="title-basic">
           <h3 class="h-card fitness-panel__title" id="title-basic">Базовое здоровье</h3>
@@ -266,6 +279,21 @@
               </div>
             </article>
           </div>
+        </section>
+        <section class="fitness-offer" id="access" aria-labelledby="access-title">
+          <div>
+            <p class="fitness-kicker">4 программы · 14 тренировок</p>
+            <h2 id="access-title">Доступ ко всем программам</h2>
+            <p class="offer-copy">Все занятия собраны в одном пакете. В личном кабинете можно следить за прогрессом и возвращаться к тренировкам.</p>
+            <p class="offer-terms">Цена и срок доступа уточняются.</p>
+            <progress hidden value="0" max="14" aria-label="Пройдено тренировок"></progress>
+            <div class="offer-links">
+              <a class="btn" data-purchase href="account.html#buy">Получить доступ <span class="arr">→</span></a>
+              <a href="account.html#mine" hidden>Мой кабинет</a>
+            </div>
+            <p class="offer-note">Демоверсия · Без списания денег. Платные видео закрыты.</p>
+          </div>
+          <img src="assets/img/flower-peony.png" loading="lazy" alt="">
         </section>
       </div>
     </section>

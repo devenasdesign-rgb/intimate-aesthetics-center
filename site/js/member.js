@@ -111,12 +111,37 @@
   function library() {
     const cta = document.querySelector('[data-purchase]');
     if (!cta || !state.order) return;
-    cta.href = 'account.html';
-    cta.textContent = 'Мой кабинет →';
+    const offer = document.querySelector('.fitness-offer');
+    const cards = [...document.querySelectorAll('.fitness-panel [data-id]')];
+    const next = cards.find(card => !state.done.includes(card.dataset.id));
+    const progress = offer.querySelector('progress');
+    progress.hidden = false;
+    progress.value = state.done.length;
+    offer.querySelector('.offer-terms').textContent = 'Пройдено '+state.done.length+' из '+cards.length;
+    offer.querySelector('#access-title').textContent = next ? 'Ваш прогресс' : 'Все занятия пройдены';
+    offer.querySelector('.offer-copy').textContent = next
+      ? 'Следующее занятие — '+next.querySelector('[data-lesson-title]').textContent
+      : 'Вы можете вернуться к любому упражнению.';
+    offer.querySelector('.offer-note').textContent = local ? 'Демоверсия · Прогресс сохраняется после просмотра.' :
+      'Демоверсия · Отмечайте занятия вручную. Платные видео закрыты.';
+    offer.querySelector('.offer-links a:last-child').hidden = false;
+    document.querySelector('.fitness-jump').textContent = 'Мой прогресс ↓';
+    document.querySelector('#programs-title').textContent = 'Мои тренировки';
+    document.querySelector('.fitness-access .lead').textContent = local ?
+      'Выберите программу и откройте занятие.' : 'В демоверсии можно отмечать пройденные занятия без просмотра закрытых видео.';
+    cta.href = '#library';
+    cta.textContent = next ? 'Продолжить тренировку →' : 'К программам ↑';
+    cta.onclick = next ? event => {
+      event.preventDefault();
+      const card = document.querySelector('.fitness-panel [data-id="'+next.dataset.id+'"]');
+      const panel = card.closest('.fitness-panel');
+      document.querySelector('[aria-controls="'+panel.id+'"]').click();
+      const target = card.querySelector('.lesson-check') || card;
+      target.focus({preventScroll:true});
+      card.scrollIntoView({block:'center'});
+      if (local) card.click();
+    } : null;
     if (!local) {
-      document.querySelector('#programs-title').textContent = 'Мои тренировки';
-      document.querySelector('.fitness-access .lead').textContent =
-        'Демоверсия · Пройдено '+state.done.length+' из 14. Отметьте занятие, чтобы проверить прогресс в кабинете. Платные видео в демоверсии закрыты.';
       document.querySelectorAll('.fitness-paid').forEach(card => {
         card.querySelector('.mat-card__type').textContent = 'Видео закрыто';
         let toggle = card.querySelector('button');
@@ -134,8 +159,6 @@
       });
       return;
     }
-    document.querySelector('#programs-title').textContent = 'Мои тренировки';
-    document.querySelector('.fitness-access .lead').textContent = 'Доступ открыт · Пройдено '+state.done.length+' из 14';
     document.querySelectorAll('.fitness-paid').forEach(card => {
       const a = document.createElement('a');
       a.className = 'mat-card';
