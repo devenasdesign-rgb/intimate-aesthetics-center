@@ -239,7 +239,7 @@
     "</ul>" +
     '<button class="btn ticket__pay" type="button" data-ticket-pay>Оплатить ' + TICKET_PRICE + ' <span class="arr">→</span></button>' +
     '<p class="ticket__soon" data-ticket-soon hidden>Приём оплаты ещё не подключён — сайт в разработке.</p>' +
-    '<button class="btn btn--ghost" type="button" data-ticket-continue>Продолжить без оплаты <span class="arr">→</span></button>' +
+    '<button class="btn btn--ghost" type="button" data-ticket-continue>К бесплатному разделу <span class="arr">→</span></button>' +
     "</div></div></div>";
 
   document.body.insertAdjacentHTML("beforeend", bookingHTML + orderHTML + ticketHTML);
@@ -385,17 +385,23 @@
   const ticket = document.getElementById("ticket");
   const TICKET_KEY = "museum-ticket";
   function hasTicket() {
-    try { return localStorage.getItem(TICKET_KEY) === "1"; } catch (err) { return false; }
+    try { return localStorage.getItem(TICKET_KEY) === "1" || localStorage.getItem("center.demo.ticket") === "1"; } catch (err) { return false; }
   }
-  function grantTicket() {
-    try { localStorage.setItem(TICKET_KEY, "1"); } catch (err) { /* приватный режим */ }
+  if (hasTicket()) {
+    const buy=document.querySelector(".m-intro__buy");
+    if (buy) {
+      buy.removeAttribute("data-ticket-open");
+      buy.textContent="Перейти к экспонатам →";
+      buy.onclick=()=>{ location.hash="catalog"; };
+      document.querySelector(".m-intro__badge").textContent="Билет активен";
+    }
   }
   window.MUSEUM_TICKET = { has: hasTicket, open: () => { ticket.querySelector("[data-ticket-soon]").hidden = true; openModal(ticket, ".modal__close"); } };
   ticket.querySelector("[data-ticket-pay]").addEventListener("click", () => {
-    ticket.querySelector("[data-ticket-soon]").hidden = false;
+    location.href = "account.html#buy-museum";
   });
   ticket.querySelector("[data-ticket-continue]").addEventListener("click", () => {
-    grantTicket();
+    location.href = "museum.html#catalog";
     closeModal();
     if (window.MUSEUM_UNLOCK) window.MUSEUM_UNLOCK();
   });
